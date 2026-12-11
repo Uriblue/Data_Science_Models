@@ -1,27 +1,21 @@
 <div align="center">
 
 <a href="https://uriblue.github.io/Data_Science_Models/">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner.png" alt="Datos reales, preguntas concretas. Portafolio de ciencia de datos de Uriel Molina" width="100%">
-</picture>
+<img src="assets/banner.png" alt="Datos reales, preguntas concretas. Portafolio de ciencia de datos de Uriel Molina" width="100%">
 </a>
 
 <br>
 
-<a href="https://uriblue.github.io/Data_Science_Models/"><img src="https://img.shields.io/badge/Portafolio-en%20vivo-2441D6?style=for-the-badge&labelColor=0E1C3E&logo=githubpages&logoColor=white" alt="Portafolio en vivo"></a>
-<img src="https://img.shields.io/badge/Python-2441D6?style=for-the-badge&labelColor=0E1C3E&logo=python&logoColor=white" alt="Python">
-<img src="https://img.shields.io/badge/Jupyter-notebooks-2441D6?style=for-the-badge&labelColor=0E1C3E&logo=jupyter&logoColor=white" alt="Jupyter">
-<img src="https://img.shields.io/badge/Proyectos-5-2441D6?style=for-the-badge&labelColor=0E1C3E" alt="5 proyectos">
+<a href="https://uriblue.github.io/Data_Science_Models/"><img src="https://img.shields.io/badge/Portafolio-en%20vivo-EE6A3C?style=for-the-badge&labelColor=07080D&logo=githubpages&logoColor=white" alt="Portafolio en vivo"></a>
+<img src="https://img.shields.io/badge/Python-EE6A3C?style=for-the-badge&labelColor=07080D&logo=python&logoColor=white" alt="Python">
+<img src="https://img.shields.io/badge/Jupyter-notebooks-EE6A3C?style=for-the-badge&labelColor=07080D&logo=jupyter&logoColor=white" alt="Jupyter">
+<img src="https://img.shields.io/badge/Proyectos-5-EE6A3C?style=for-the-badge&labelColor=07080D" alt="5 proyectos">
 
 <a href="#español"><b>Español</b></a> · <a href="#english"><b>English</b></a>
 
 </div>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.png">
-  <img src="assets/stats.png" alt="−74.8 % Metrobús en la pandemia · 182 países en 4 perfiles · R² 0.86 en vivienda · F1 0.87 en fraude · −38 % de error en precio de energía" width="100%">
-</picture>
+<img src="assets/stats.png" alt="−74.8 % Metrobús en la pandemia · 182 países en 4 perfiles · R² 0.86 en vivienda · F1 0.87 en fraude · −38 % de error en precio de energía" width="100%">
 
 ## Español
 
@@ -32,10 +26,11 @@ Soy **Uriel Molina**, estudiante de **Ciencia de Datos en ESCOM-IPN** (Ciudad de
 Los cinco proyectos están organizados como una ruta: cada proyecto es una parada, con gráficas que se pueden mover para entender qué revelan los datos.
 
 <a href="https://uriblue.github.io/Data_Science_Models/">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/portfolio-dark.png">
-  <img src="assets/portfolio.png" alt="Vista del portafolio interactivo" width="100%">
-</picture>
+<img src="assets/portfolio.png" alt="Vista del portafolio interactivo" width="100%">
+</a>
+
+<a href="https://uriblue.github.io/Data_Science_Models/dashboard.html">
+<img src="assets/dashboard.png" alt="Vista del dashboard completo" width="100%">
 </a>
 
 <p align="center"><a href="https://uriblue.github.io/Data_Science_Models/"><b>Abrir el portafolio</b></a> · <a href="https://uriblue.github.io/Data_Science_Models/dashboard.html"><b>Abrir el dashboard completo</b></a></p>
@@ -43,10 +38,7 @@ Los cinco proyectos están organizados como una ruta: cada proyecto es una parad
 ### Proyectos
 
 <a href="https://uriblue.github.io/Data_Science_Models/#energia">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/card-cenace-dark.png">
-  <img src="assets/card-cenace.png" alt="Pronóstico del precio de energía, CENACE: 265 $/MWh de error medio" width="100%">
-</picture>
+<img src="assets/card-cenace.png" alt="Pronóstico del precio de energía, CENACE: 265 $/MWh de error medio" width="100%">
 </a>
 
 **Pronóstico probabilístico del precio de energía (CENACE).** ¿Qué tan bien se puede anticipar el precio del Mercado del Día en Adelanto y qué tan confiables son sus intervalos? Comparo naive, SARIMAX por hora y LightGBM global sobre 8 zonas de carga (2017–2026). Después agrego regresión cuantílica con calibración conformal y una alerta de picos de precio.
@@ -56,20 +48,14 @@ Los cinco proyectos están organizados como una ruta: cada proyecto es una parad
 <tr>
 <td width="50%" valign="top">
 <a href="https://uriblue.github.io/Data_Science_Models/#movilidad">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/card-metrobus-dark.png">
-  <img src="assets/card-metrobus.png" alt="Metrobús y la pandemia: −74.8 %" width="100%">
-</picture>
+<img src="assets/card-metrobus.png" alt="Metrobús y la pandemia: −74.8 %" width="100%">
 </a>
 <b>Movilidad urbana en la CDMX.</b> Afluencia diaria del Metrobús de 2005 a 2026: tendencia, estacionalidad, el golpe de la pandemia y una recuperación muy desigual entre líneas.
 <br><a href="Data%20Science%20Proyects/metrobus_afluencia/main-code.ipynb">Notebook</a> · <a href="https://uriblue.github.io/Data_Science_Models/#movilidad">Ver en el portafolio</a>
 </td>
 <td width="50%" valign="top">
 <a href="https://uriblue.github.io/Data_Science_Models/#paises">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/card-paises-dark.png">
-  <img src="assets/card-paises.png" alt="182 países agrupados en 4 perfiles" width="100%">
-</picture>
+<img src="assets/card-paises.png" alt="182 países agrupados en 4 perfiles" width="100%">
 </a>
 <b>Segmentación socioeconómica de países.</b> 182 países agrupados en 4 perfiles de desarrollo con K-Means, visualizados con PCA y validados con clustering jerárquico.
 <br><a href="Data%20Science%20Proyects/%28Clustering%29/world_2023.ipynb">Notebook</a> · <a href="https://uriblue.github.io/Data_Science_Models/#paises">Ver en el portafolio</a>
@@ -78,20 +64,14 @@ Los cinco proyectos están organizados como una ruta: cada proyecto es una parad
 <tr>
 <td width="50%" valign="top">
 <a href="https://uriblue.github.io/Data_Science_Models/#vivienda">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/card-vivienda-dark.png">
-  <img src="assets/card-vivienda.png" alt="Precio de vivienda en la CDMX: R² 0.86" width="100%">
-</picture>
+<img src="assets/card-vivienda.png" alt="Precio de vivienda en la CDMX: R² 0.86" width="100%">
 </a>
 <b>Precios de vivienda en la CDMX.</b> 17,312 inmuebles y cinco modelos para estimar el precio a partir de tamaño, ubicación y tipo. El Random Forest reduce 52 % el error del modelo lineal.
 <br><a href="Data%20Science%20Proyects/Regression_proyect/City.ipynb">Notebook</a> · <a href="https://uriblue.github.io/Data_Science_Models/#vivienda">Ver en el portafolio</a>
 </td>
 <td width="50%" valign="top">
 <a href="https://uriblue.github.io/Data_Science_Models/#fraude">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/card-fraude-dark.png">
-  <img src="assets/card-fraude.png" alt="Fraude con tarjeta: 74 de 95 fraudes detectados, F1 0.87" width="100%">
-</picture>
+<img src="assets/card-fraude.png" alt="Fraude con tarjeta: 74 de 95 fraudes detectados, F1 0.87" width="100%">
 </a>
 <b>Detección de fraude con tarjeta.</b> 284,807 transacciones con 0.17 % de fraude. Balanceo, ensambles y ajuste del umbral de decisión, con un simulador de costos.
 <br><a href="Data%20Science%20Proyects/Classificatio_proyect_fraude_transacciones/Deteccion_de_fraudes.ipynb">Notebook</a> · <a href="https://uriblue.github.io/Data_Science_Models/#fraude">Ver en el portafolio</a>
@@ -123,20 +103,20 @@ Pregunta  →  Datos y limpieza  →  Análisis exploratorio  →  Modelado  →
 ### Herramientas
 
 <p>
-<img src="https://img.shields.io/badge/Python-0E1C3E?style=flat-square&logo=python&logoColor=white" alt="Python">
-<img src="https://img.shields.io/badge/pandas-0E1C3E?style=flat-square&logo=pandas&logoColor=white" alt="pandas">
-<img src="https://img.shields.io/badge/NumPy-0E1C3E?style=flat-square&logo=numpy&logoColor=white" alt="NumPy">
-<img src="https://img.shields.io/badge/scikit--learn-0E1C3E?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn">
-<img src="https://img.shields.io/badge/XGBoost-0E1C3E?style=flat-square" alt="XGBoost">
-<img src="https://img.shields.io/badge/LightGBM-0E1C3E?style=flat-square" alt="LightGBM">
-<img src="https://img.shields.io/badge/statsmodels-0E1C3E?style=flat-square" alt="statsmodels">
-<img src="https://img.shields.io/badge/SciPy-0E1C3E?style=flat-square&logo=scipy&logoColor=white" alt="SciPy">
-<img src="https://img.shields.io/badge/imbalanced--learn-0E1C3E?style=flat-square" alt="imbalanced-learn">
-<img src="https://img.shields.io/badge/Matplotlib-0E1C3E?style=flat-square" alt="Matplotlib">
-<img src="https://img.shields.io/badge/Seaborn-0E1C3E?style=flat-square" alt="Seaborn">
-<img src="https://img.shields.io/badge/Plotly-0E1C3E?style=flat-square&logo=plotly&logoColor=white" alt="Plotly">
-<img src="https://img.shields.io/badge/Streamlit-0E1C3E?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit">
-<img src="https://img.shields.io/badge/Jupyter-0E1C3E?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter">
+<img src="https://img.shields.io/badge/Python-11131C?style=flat-square&logo=python&logoColor=white" alt="Python">
+<img src="https://img.shields.io/badge/pandas-11131C?style=flat-square&logo=pandas&logoColor=white" alt="pandas">
+<img src="https://img.shields.io/badge/NumPy-11131C?style=flat-square&logo=numpy&logoColor=white" alt="NumPy">
+<img src="https://img.shields.io/badge/scikit--learn-11131C?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn">
+<img src="https://img.shields.io/badge/XGBoost-11131C?style=flat-square" alt="XGBoost">
+<img src="https://img.shields.io/badge/LightGBM-11131C?style=flat-square" alt="LightGBM">
+<img src="https://img.shields.io/badge/statsmodels-11131C?style=flat-square" alt="statsmodels">
+<img src="https://img.shields.io/badge/SciPy-11131C?style=flat-square&logo=scipy&logoColor=white" alt="SciPy">
+<img src="https://img.shields.io/badge/imbalanced--learn-11131C?style=flat-square" alt="imbalanced-learn">
+<img src="https://img.shields.io/badge/Matplotlib-11131C?style=flat-square" alt="Matplotlib">
+<img src="https://img.shields.io/badge/Seaborn-11131C?style=flat-square" alt="Seaborn">
+<img src="https://img.shields.io/badge/Plotly-11131C?style=flat-square&logo=plotly&logoColor=white" alt="Plotly">
+<img src="https://img.shields.io/badge/Streamlit-11131C?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit">
+<img src="https://img.shields.io/badge/Jupyter-11131C?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter">
 </p>
 
 ### Estructura
@@ -169,8 +149,8 @@ El proyecto de CENACE tiene su propio [`requirements.txt`](Data%20Science%20Proy
 
 ### Contacto
 
-<a href="mailto:urisour009@gmail.com"><img src="https://img.shields.io/badge/Email-urisour009%40gmail.com-2441D6?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
-<a href="https://github.com/Uriblue"><img src="https://img.shields.io/badge/GitHub-Uriblue-2441D6?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
+<a href="mailto:urisour009@gmail.com"><img src="https://img.shields.io/badge/Email-urisour009%40gmail.com-EE6A3C?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
+<a href="https://github.com/Uriblue"><img src="https://img.shields.io/badge/GitHub-Uriblue-EE6A3C?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
 
 <p align="right"><a href="#español">↑ Volver arriba</a></p>
 
