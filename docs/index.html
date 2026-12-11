@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Portafolio Uriblue</title>
-<meta name="claude:search" content="Portafolio de ciencia de datos organizado como una línea de transporte urbano: cada proyecto es una parada con gráficas interactivas. Incluye afluencia del Metrobús antes y después de la pandemia, agrupación de países, precio de vivienda, detección de fraude y pronóstico del precio de la energía. Diseño oscuro con paneles de cristal traslúcido, brillos cálidos, una nube de puntos con datos reales y un Metrobús animado.">
+<meta name="claude:search" content="Portafolio de ciencia de datos organizado como una línea de transporte urbano: cada proyecto es una parada con gráficas interactivas. Incluye afluencia del Metrobús antes y después de la pandemia, agrupación de países, precio de vivienda, detección de fraude y pronóstico del precio de la energía. Diseño oscuro con paneles de cristal traslúcido, brillos cálidos, una nube de puntos con datos reales, un Metrobús animado y medusas luminosas que nadan por la página.">
 <meta name="description" content="Portafolio de Ciencia de Datos de Uriel Molina (ESCOM-IPN): Metrobús, países, vivienda, fraude y precio de la energía, con datos reales y gráficas que se pueden explorar.">
 <meta name="theme-color" content="#07080D">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23EE6A3C'/%3E%3Cpath d='M8 16h16' stroke='%2307080D' stroke-width='3'/%3E%3Ccircle cx='9' cy='16' r='4' fill='%23EE6A3C' stroke='%2307080D' stroke-width='3'/%3E%3Ccircle cx='23' cy='16' r='4' fill='%23EE6A3C' stroke='%2307080D' stroke-width='3'/%3E%3C/svg%3E">
@@ -1141,6 +1141,131 @@ const bars=(items,fn)=>items.forEach(fn);
   if(!RM&&'IntersectionObserver' in window){new IntersectionObserver(es=>{vis=es[0].isIntersecting;cancelAnimationFrame(raf);if(vis)raf=requestAnimationFrame(loop)}).observe(cv)}
 })();
 })();
+</script>
+<canvas id="jelly" aria-hidden="true"></canvas>
+<style>
+#jelly{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.9}
+@media(prefers-reduced-motion:reduce){#jelly{opacity:.45}}
+</style>
+<script>
+{
+const cv=document.getElementById('jelly'),x=cv.getContext('2d');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,dpr=1,last=performance.now(),lastY=scrollY,px=-9999,py=-9999;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const mixc=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const PAL=[[[238,106,60],[222,79,138],[255,214,186]],[[133,119,245],[42,159,192],[214,208,255]],[[222,79,138],[133,119,245],[255,200,226]]];
+
+function makeJelly(i){
+  const small=innerWidth<700,R=(small?44:i===0?78:i===1?54:38)*(small&&i?0.75:1);
+  const j={R,pal:PAL[i%PAL.length],x:rnd(.15,.85)*innerWidth,y:rnd(.3,.9)*innerHeight,ang:rnd(-.5,.5),v:0,ph:rnd(0,6.28),rate:rnd(.9,1.25),tx:0,ty:0,a:i===0?.95:i===1?.7:.5,ten:[]};
+  const nT=small?7:10;
+  for(let k=0;k<nT;k++){
+    const u=(k/(nT-1))*2-1,len=R*rnd(2.6,4.2),n=18,pts=[];
+    for(let s=0;s<n;s++)pts.push({x:j.x,y:j.y+s*len/n,ox:j.x,oy:j.y+s*len/n});
+    j.ten.push({u,seg:len/n,pts,w:rnd(.7,1.4),ph:rnd(0,6.28),arm:false});
+  }
+  for(let k=0;k<4;k++){
+    const u=(k-1.5)*.18,len=R*rnd(1.4,2),n=12,pts=[];
+    for(let s=0;s<n;s++)pts.push({x:j.x,y:j.y+s*len/n,ox:j.x,oy:j.y+s*len/n});
+    j.ten.push({u,seg:len/n,pts,w:2.6,ph:rnd(0,6.28),arm:true});
+  }
+  pick(j);return j;
+}
+function snap(j){for(const tt of j.ten)for(const q of tt.pts){q.x=q.ox=j.x;q.y=q.oy=j.y}}
+function pick(j){j.tx=Math.min(W*.92,Math.max(W*.08,j.x+rnd(-.35,.35)*W));j.ty=j.y-rnd(.25,.5)*H}
+let J=[];
+function size(){
+  dpr=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);x.setTransform(dpr,0,0,dpr,0,0);
+  const n=W<700?2:3;
+  if(J.length!==n)J=Array.from({length:n},(_,i)=>makeJelly(i));
+}
+function step(j,dt,t){
+  j.ph+=dt*j.rate*2.1;
+  const k=Math.pow(Math.max(0,Math.sin(j.ph)),2);if(j.k===undefined)snap(j);
+  j.k=k;
+  let dx=j.tx-j.x,dy=j.ty-j.y;
+  const dp=Math.hypot(px-j.x,py-j.y);
+  if(dp<j.R*3.2){dx=j.x-px;dy=j.y-py;j.v+=.04}
+  if(Math.hypot(j.tx-j.x,j.ty-j.y)<j.R*1.5||j.ty>j.y+j.R)pick(j);
+  const want=Math.max(-.6,Math.min(.6,Math.atan2(dx,-dy)));
+  let da=want-j.ang;while(da>Math.PI)da-=6.283;while(da<-Math.PI)da+=6.283;
+  j.ang+=da*Math.min(1,dt*.55)+Math.sin(t*.3+j.ph*.1)*.002;
+  j.v+=k*dt*(j.R*.055);j.v*=Math.pow(.42,dt);
+  j.x+=Math.sin(j.ang)*j.v*dt*60;j.y-=Math.cos(j.ang)*j.v*dt*60;
+  j.y+=dt*(10+(1-k)*8);
+  const m=j.R*5;
+  if(j.x<-m)j.x=W+m*.6;if(j.x>W+m)j.x=-m*.6;if(j.y<-m){j.y=H+m*.6;j.x=rnd(.1,.9)*W;pick(j);snap(j)}if(j.y>H+m){j.y=-m*.6;pick(j);snap(j)}
+  const ca=Math.cos(j.ang),sa=Math.sin(j.ang),bw=j.R*(1-.2*k);
+  for(const tt of j.ten){
+    const lx=tt.u*bw*(tt.arm?1:.92),ly=tt.arm?j.R*.05:j.R*.02;
+    const ax=j.x+lx*ca-ly*sa,ay=j.y+lx*sa+ly*ca;
+    const P=tt.pts;P[0].x=ax;P[0].y=ay;
+    for(let s=1;s<P.length;s++){
+      const p=P[s],vx=(p.x-p.ox)*.9,vy=(p.y-p.oy)*.9;p.ox=p.x;p.oy=p.y;
+      const wig=Math.sin(t*1.6+tt.ph+s*.45)*.18*(s/P.length);
+      p.x+=vx+(-sa*.35+ca*wig);p.y+=vy+(ca*.35+sa*wig);
+    }
+    for(let it=0;it<2;it++)for(let s=1;s<P.length;s++){
+      const a=P[s-1],b=P[s],ddx=b.x-a.x,ddy=b.y-a.y,d=Math.hypot(ddx,ddy)||1,f=(d-tt.seg)/d;
+      b.x-=ddx*f;b.y-=ddy*f;
+    }
+  }
+}
+function draw(j,t){
+  const [c1,c2,c3]=j.pal,k=j.k||0,R=j.R,bw=R*(1-.18*k),bh=R*(1.02+.16*k);
+  x.globalCompositeOperation='lighter';x.lineCap='round';
+  for(const tt of j.ten){
+    const P=tt.pts,n=P.length,ch=3,per=Math.ceil((n-1)/ch);
+    for(let c=0;c<ch;c++){
+      const s0=c*per,s1=Math.min(n-1,s0+per);if(s0>=s1)break;
+      const u=(s0+s1)/2/n;
+      x.strokeStyle=rgba(mixc(c1,c2,u),(tt.arm?.34:.24)*(1-u*.85)*j.a);
+      x.lineWidth=Math.max(.5,tt.w*(1-u*.75));
+      x.beginPath();x.moveTo(P[s0].x,P[s0].y);
+      for(let s=s0+1;s<=s1;s++){const m=P[s-1],q=P[s];x.quadraticCurveTo(m.x,m.y,(m.x+q.x)/2,(m.y+q.y)/2)}
+      x.lineTo(P[s1].x,P[s1].y);x.stroke();
+    }
+  }
+  x.save();x.translate(j.x,j.y);x.rotate(j.ang);
+  const glow=x.createRadialGradient(0,-bh*.45,0,0,-bh*.45,R*2.2);
+  glow.addColorStop(0,rgba(c1,.14*j.a));glow.addColorStop(.55,rgba(c2,.05*j.a));glow.addColorStop(1,rgba(c2,0));
+  x.fillStyle=glow;x.fillRect(-R*2.2,-bh*.45-R*2.2,R*4.4,R*4.4);
+  x.beginPath();x.moveTo(-bw,0);
+  x.bezierCurveTo(-bw*1.08,-bh*.62,-bw*.62,-bh,0,-bh);
+  x.bezierCurveTo(bw*.62,-bh,bw*1.08,-bh*.62,bw,0);
+  const sc=12;for(let i=sc;i>=0;i--){const xx=-bw+2*bw*i/sc,yy=(i%2?R*.07:R*.015)+Math.sin(t*3+i)*R*.012;x.lineTo(xx*(.98),yy)}
+  x.closePath();
+  const g=x.createLinearGradient(0,-bh,0,R*.1);
+  g.addColorStop(0,rgba(c3,.5*j.a));g.addColorStop(.35,rgba(c1,.32*j.a));g.addColorStop(.8,rgba(c2,.14*j.a));g.addColorStop(1,rgba(c2,.22*j.a));
+  x.fillStyle=g;x.fill();
+  const rim=x.createLinearGradient(-bw,0,bw,0);rim.addColorStop(0,rgba(c1,.65*j.a));rim.addColorStop(.5,rgba(c3,.75*j.a));rim.addColorStop(1,rgba(c2,.65*j.a));
+  x.strokeStyle=rim;x.lineWidth=1.3;x.stroke();
+  x.strokeStyle=rgba(c3,.16*j.a);x.lineWidth=1;
+  for(let i=-2;i<=2;i++){const ex=i*bw*.36;x.beginPath();x.moveTo(ex*.15,-bh*.92);x.quadraticCurveTo(ex*.8,-bh*.55,ex,0);x.stroke()}
+  const core=x.createRadialGradient(0,-bh*.28,0,0,-bh*.28,bw*.5);
+  core.addColorStop(0,rgba(c3,.35*j.a));core.addColorStop(1,rgba(c1,0));
+  x.fillStyle=core;x.beginPath();x.ellipse(0,-bh*.28,bw*.5,bh*.3,0,0,6.283);x.fill();
+  x.beginPath();x.ellipse(-bw*.28,-bh*.74,bw*.22,bh*.08,-.5,0,6.283);x.fillStyle=rgba([255,255,255],.13*j.a);x.fill();
+  x.restore();
+  x.globalCompositeOperation='source-over';
+}
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+  x.clearRect(0,0,W,H);
+  for(const j of J){step(j,dt,t);draw(j,t)}
+  if(!RM)requestAnimationFrame(frame);
+}
+size();
+addEventListener('resize',size);
+addEventListener('scroll',()=>{const d=scrollY-lastY;lastY=scrollY;J.forEach((j,i)=>{j.y-=d*(.25+.15*i)})},{passive:true});
+addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY},{passive:true});
+addEventListener('pointerleave',()=>{px=py=-9999});
+if(RM){const t=performance.now()/1000;for(let s=0;s<90;s++)J.forEach(j=>step(j,1/30,t+s/30));x.clearRect(0,0,W,H);J.forEach(j=>draw(j,t))}
+else requestAnimationFrame(frame);
+}
 </script>
 </body>
 </html>
